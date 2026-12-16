@@ -1,0 +1,10 @@
+﻿    // Photos
+    fun getPhotos(): List<PhotoWithContext> = readableDatabase.rawQuery(
+        """SELECT p.[Номер фото], p.[Номер заказа], p.[Номер услуги], p.[Путь к файлу], o.[Адрес], s.[Название]
+           FROM [Фотографии] p
+           JOIN [Заказы] o ON o.[Номер заказа]=p.[Номер заказа]
+           JOIN [Услуги] s ON s.[Номер услуги]=p.[Номер услуги]
+           ORDER BY p.[Номер фото] DESC""".trimIndent(), null
+    ).use { c -> mutableListOf<PhotoWithContext>().also { list -> while (c.moveToNext()) list += PhotoWithContext(c.getInt(0), c.getInt(1), c.getInt(2), c.getString(3), c.getString(4), c.getString(5)) } }
+
+

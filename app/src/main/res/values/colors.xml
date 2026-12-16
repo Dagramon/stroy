@@ -1,0 +1,42 @@
+<resources>
+    <color name="md_theme_primary">#2E6B4F</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#B1F1CE</color>
+    <color name="md_theme_onPrimaryContainer">#0A2E1C</color>
+    <color name="md_theme_secondary">#4F6356</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#D2E8D7</color>
+    <color name="md_theme_onSecondaryContainer">#0D1F16</color>
+    <color name="md_theme_background">#F7FBF7</color>
+    <color name="md_theme_onBackground">#181D19</color>
+    <color name="md_theme_surface">#F7FBF7</color>
+    <color name="md_theme_onSurface">#181D19</color>
+    <color name="md_theme_surfaceVariant">#DCE5DC</color>
+    <color name="md_theme_onSurfaceVariant">#404942</color>
+    <color name="md_theme_outline">#707972</color>
+    <color name="md_theme_error">#BA1A1A</color>
+    <color name="md_theme_onError">#FFFFFF</color>
+
+    <color name="md_theme_primary_dark">#96D4B3</color>
+    <color name="md_theme_onPrimary_dark">#003824</color>
+    <color name="md_theme_primaryContainer_dark">#125138</color>
+    <color name="md_theme_onPrimaryContainer_dark">#B1F1CE</color>
+    <color name="md_theme_secondary_dark">#B6CCBC</color>
+    <color name="md_theme_onSecondary_dark">#22352A</color>
+    <color name="md_theme_secondaryContainer_dark">#384B3F</color>
+    <color name="md_theme_onSecondaryContainer_dark">#D2E8D7</color>
+    <color name="md_theme_background_dark">#101412</color>
+    <color name="md_theme_onBackground_dark">#DFE4DE</color>
+    <color name="md_theme_surface_dark">#101412</color>
+    <color name="md_theme_onSurface_dark">#DFE4DE</color>
+    <color name="md_theme_surfaceVariant_dark">#404942</color>
+    <color name="md_theme_onSurfaceVariant_dark">#C0C9C1</color>
+    <color name="md_theme_outline_dark">#8A938C</color>
+    <color name="md_theme_error_dark">#FFB4AB</color>
+    <color name="md_theme_onError_dark">#690005</color>
+
+    <color name="status_new">#1976D2</color>
+    <color name="status_in_progress">#F57C00</color>
+    <color name="status_done">#388E3C</color>
+    <color name="status_cancelled">#757575</color>
+</resources>

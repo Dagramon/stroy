@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_orders">
+
+    <fragment
+        android:id="@+id/nav_orders"
+        android:name="com.example.stroy_app.ui.orders.OrdersFragment"
+        android:label="@string/nav_orders" />
+    <fragment
+        android:id="@+id/nav_clients"
+        android:name="com.example.stroy_app.ui.clients.ClientsFragment"
+        android:label="@string/nav_clients" />
+    <fragment
+        android:id="@+id/nav_services"
+        android:name="com.example.stroy_app.ui.services.ServicesFragment"
+        android:label="@string/nav_services" />
+    <fragment
+        android:id="@+id/nav_materials"
+        android:name="com.example.stroy_app.ui.materials.MaterialsFragment"
+        android:label="@string/nav_materials" />
+    <fragment
+        android:id="@+id/nav_photos"
+        android:name="com.example.stroy_app.ui.photos.PhotosFragment"
+        android:label="@string/nav_photos" />
+    <fragment
+        android:id="@+id/nav_reports"
+        android:name="com.example.stroy_app.ui.reports.ReportsFragment"
+        android:label="@string/nav_reports" />
+
+    <fragment
+        android:id="@+id/orderDetailFragment"
+        android:name="com.example.stroy_app.ui.orders.OrderDetailFragment"
+        android:label="@string/order_details">
+        <argument android:name="orderId" app:argType="integer" android:defaultValue="-1" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/orderEditFragment"
+        android:name="com.example.stroy_app.ui.orders.OrderEditFragment"
+        android:label="@string/new_order">
+        <argument android:name="orderId" app:argType="integer" android:defaultValue="-1" />
+    </fragment>
+</navigation>
