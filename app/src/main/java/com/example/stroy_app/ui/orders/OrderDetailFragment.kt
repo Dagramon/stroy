@@ -33,8 +33,8 @@ class OrderDetailViewModel(private val repo: StroyRepository) : ViewModel() {
     fun order(id: Int) = repo.observeOrder(id).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
     fun positions(id: Int) = repo.observePositions(id).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     fun usages(id: Int) = repo.observeMaterialUsages(id).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-    fun services() = repo.observeServices().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-    fun materials() = repo.observeMaterials().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val services = repo.observeServices().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val materials = repo.observeMaterials().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     fun deleteOrder(id: Int, onDone: () -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
         try { repo.deleteOrder(id); onDone() } catch (e: Exception) { onError(e.message ?: "Ошибка удаления") }
@@ -58,6 +58,8 @@ class OrderDetailFragment : Fragment() {
     private val binding get() = _binding!!
     private val vm: OrderDetailViewModel by viewModels { RepoVmFactory((requireActivity().application as StroyApp).repository) }
     private var orderId: Int = -1
+    private var services: List<ServiceWithCategory> = emptyList()
+    private var materials: List<MaterialEntity> = emptyList()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentOrderDetailBinding.inflate(inflater, container, false)
@@ -74,6 +76,9 @@ class OrderDetailFragment : Fragment() {
         binding.btnDeleteOrder.setOnClickListener { confirmDeleteOrder() }
         binding.btnAddPosition.setOnClickListener { showAddPositionDialog() }
         binding.btnAddMaterial.setOnClickListener { showAddMaterialDialog() }
+
+        collectFlow(vm.services) { services = it }
+        collectFlow(vm.materials) { materials = it }
 
         collectFlow(vm.order(orderId)) { order ->
             if (order == null) {
@@ -149,7 +154,6 @@ class OrderDetailFragment : Fragment() {
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
     private fun showAddPositionDialog() {
-        val services = vm.services().value
         if (services.isEmpty()) { Snackbar.make(binding.root, "Сначала добавьте услуги", Snackbar.LENGTH_SHORT).show(); return }
         val d = DialogPositionBinding.inflate(layoutInflater)
         val names = services.map { "${it.name} (${it.price.formatMoney()}/${it.unit})" }
@@ -181,7 +185,6 @@ class OrderDetailFragment : Fragment() {
     }
 
     private fun showAddMaterialDialog() {
-        val materials = vm.materials().value
         if (materials.isEmpty()) { Snackbar.make(binding.root, "Сначала добавьте материалы", Snackbar.LENGTH_SHORT).show(); return }
         val d = DialogPositionBinding.inflate(layoutInflater)
         // reuse dialog_position layout; relabel hint by setting text on input
